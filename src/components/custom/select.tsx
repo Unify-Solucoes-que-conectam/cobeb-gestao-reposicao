@@ -42,14 +42,19 @@ export interface SelectProps {
   clearable?: boolean
 }
 
+// Padrões estáveis: um "[]" literal seria um array novo a cada render e dispararia
+// os efeitos que dependem de "options"/"value" em loop (Maximum update depth exceeded).
+const SEM_OPCOES: Option[] = []
+const SEM_VALOR: string[] = []
+
 export const Select = (props: SelectProps) => {
   const {
-    options = [],
+    options = SEM_OPCOES,
     multiple = false,
     placeholder = multiple ? 'Selecione os itens...' : 'Selecione um item...',
     emptyMessage = 'Nenhum item encontrado.',
     loadingMessage = 'Carregando...',
-    value = [],
+    value = SEM_VALOR,
     onChange,
     maxItems,
     disabled = false,
@@ -128,7 +133,8 @@ export const Select = (props: SelectProps) => {
         return prev
       })
     } else {
-      setCachedSelectedOptions([])
+      // mantém a mesma referência quando já está vazio (evita re-render desnecessário)
+      setCachedSelectedOptions((prev) => (prev.length === 0 ? prev : []))
     }
   }, [selectedValues, options, searchResults])
 

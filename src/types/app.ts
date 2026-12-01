@@ -32,10 +32,12 @@ export type Tenant = {
 /** Chaves das ações liberadas por grupo (catálogo em config/permissoes.php da API). */
 export type Permissao =
   | 'avarias.registrar'
+  | 'avarias.registrar_painel'
   | 'avarias.aprovar'
   | 'avarias.editar_quantidade'
   | 'avarias.reenviar_whatsapp'
   | 'importacoes.importar'
+  | 'mapas.cadastrar'
   | 'mapas.designar_motorista'
   | 'mapas.alterar_clientes'
   | 'motoristas.gerenciar'

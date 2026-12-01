@@ -142,7 +142,8 @@ export const avariaService = {
             codigo: produto?.codigo ?? '',
             descricao: produto?.descricao ?? '',
             quantidade: p.quantidade,
-            quantidadeTotal: (produto?.quantidade ?? 0) + (produto?.quantidade_avariada ?? 0),
+            // quantidade do produto na nota (na unidade da nota); a avariada é sempre em UN
+            quantidadeTotal: produto?.quantidade ?? 0,
             unidadeMedida: produto?.unidade_medida ?? null,
             tipoAvaria: {
               id: p.tipo_avaria_id,
@@ -253,6 +254,26 @@ export const avariaService = {
     }
   },
 
+  /**
+   * Registro pelo painel em nome do motorista (app indisponível).
+   * A avaria já é enviada para aprovação. Quantidades sempre em UN.
+   */
+  registrarPainel: async (data: {
+    motorista_id: string
+    cliente_id: string
+    produtos: Array<{ produto_id: string; tipo_avaria_id: string; quantidade: number }>
+    anexos: Array<{ nome: string; base64: string }>
+    observacao?: string
+  }) => {
+    try {
+      const response = await axios.post<ApiResponse<Avaria>>(`/avarias/painel`, data, { timeout: 120_000 });
+      return response.data;
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
+  },
+
   atualizarQuantidadeAvariada: async (avariaId: string, produtoId: string, quantidade: number) => {
     try {
       const response = await axios.put<ApiResponse>(`/avarias/${avariaId}/produtos/${produtoId}`, {
@@ -306,6 +327,9 @@ export interface ClienteService {
     search?: string
     filial?: string
     limit?: number
+    /** com per_page a API pagina e a resposta traz "pagination" */
+    page?: number
+    per_page?: number
   }, signal?: AbortSignal) => Promise<ApiResponse<Cliente[]>>
 
   notasFiscais: (params: {
@@ -450,6 +474,19 @@ interface MapaService {
     mapaId: string
     clientes: string[]
   }, signal?: AbortSignal) => Promise<ApiResponse<Mapa>>
+
+  /** Cadastro manual de mapa (rota), sem importação. */
+  criar: (data: NovoMapa) => Promise<ApiResponse<Mapa>>
+}
+
+export type NovoMapa = {
+  codigo: string
+  filial_id: string
+  /** YYYY-MM-DD */
+  data_entrega: string
+  placa: string
+  motorista_id?: string | null
+  clientes: string[]
 }
 export const mapaService: MapaService = {
   clientes: async ({ id, ...params }, signal) => {
@@ -525,6 +562,16 @@ export const mapaService: MapaService = {
       throw error;
     }
   },
+
+  criar: async (data) => {
+    try {
+      const response = await axios.post<ApiResponse<Mapa>>(`/mapas`, data);
+      return response.data;
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
+  },
 }
 
 /**
@@ -532,7 +579,8 @@ export const mapaService: MapaService = {
  */
 export const motoristaService = {
   read: async (params: {
-    filial: string
+    /** no tenant "Geral" pode ser omitido para listar todas as filiais */
+    filial?: string
     status?: string
   }, signal?: AbortSignal) => {
     try {

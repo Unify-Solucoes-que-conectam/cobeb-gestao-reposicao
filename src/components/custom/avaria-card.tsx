@@ -189,6 +189,15 @@ export default function AvariaCard(props: AvariaCardProps) {
             </div>
 
             <div className="flex shrink-0 items-center gap-2">
+              {props.data.registrado_por && (
+                <Badge
+                  variant="outline"
+                  className="text-xs font-semibold rounded-md whitespace-nowrap border-sky-300 text-sky-700 dark:text-sky-400"
+                  title={props.data.observacao ?? `Registrada pelo painel por ${props.data.registrado_por.nome}`}
+                >
+                  Registrada pelo painel
+                </Badge>
+              )}
               {syncState ? (
                 <Badge
                   className={cn(
