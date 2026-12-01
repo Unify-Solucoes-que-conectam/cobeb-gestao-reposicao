@@ -13,6 +13,7 @@ import { usePaginatedQuery } from "@/hooks/use-paginated-query";
 import dayjs from "@/lib/dayjs";
 import { Filial, Mapa } from "@/types/consults";
 import MapaAcoes from "./components/mapa-acoes";
+import NovoMapa from "./components/novo-mapa";
 
 export default function AdminMapas() {
 
@@ -23,7 +24,7 @@ export default function AdminMapas() {
   // =============== HOOKS  ===============
   const { setPageBreadcrumbs } = useHeader();
   // o filtro (e a coluna) de filial só existem no tenant "Geral"; numa filial a API já restringe os dados
-  const { tenant } = useAuth();
+  const { tenant, can } = useAuth();
   const geral = !tenant || tenant.geral;
 
   // consulta paginada: o texto só é pesquisado ao clicar na lupa ou apertar Enter
@@ -89,6 +90,7 @@ export default function AdminMapas() {
   return (
     <ListPage
       title="Mapas"
+      actions={can('mapas.cadastrar') ? <NovoMapa filiais={filiais} onCreated={consulta.recarregar} /> : undefined}
       search={
         <SearchPanel
           placeholder="Pesquise mapas pelo código"

@@ -205,8 +205,13 @@ function Button({
       className={cn(buttonVariants({ variant, color, size, className }))}
       {...props}
     >
-      {loading && <LoaderCircleIcon className='animate-spin' />}
-      {children}
+      {/* com asChild o Slot exige um único filho: o spinner só é usado no <button> */}
+      {asChild ? children : (
+        <>
+          {loading && <LoaderCircleIcon className='animate-spin' />}
+          {children}
+        </>
+      )}
     </Comp>
   )
 }

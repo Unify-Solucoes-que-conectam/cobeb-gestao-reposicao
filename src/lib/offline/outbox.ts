@@ -421,7 +421,10 @@ function buildLocalAvaria(op: CreateOp, enviada: boolean): Avaria {
   }
 }
 
-/** Abate das quantidades da nota fiscal o que já foi registrado offline e ainda não subiu. */
+/**
+ * Soma na nota fiscal o que já foi registrado offline e ainda não subiu.
+ * A quantidade da nota (CX, DZ...) não é abatida: a avaria é sempre em UN.
+ */
 export async function applyNotaOverlay<T extends NotaFiscal | null>(clienteId: string, nota: T): Promise<T> {
   await ready
   if (!nota) return nota
@@ -436,7 +439,6 @@ export async function applyNotaOverlay<T extends NotaFiscal | null>(clienteId: s
     for (const item of op.payload.produtos) {
       const produto = produtos.find((p) => p.id === item.produto_id)
       if (!produto) continue
-      produto.quantidade = Math.max(0, produto.quantidade - item.quantidade)
       produto.quantidade_avariada = (produto.quantidade_avariada ?? 0) + item.quantidade
     }
   }

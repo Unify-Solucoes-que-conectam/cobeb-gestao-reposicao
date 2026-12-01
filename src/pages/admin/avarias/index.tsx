@@ -17,9 +17,9 @@ import {
 import { cn } from "@/lib/utils";
 import { avariaService, filialService } from "@/services/api.service";
 import { Avaria, Filial } from "@/types/consults";
-import { ArrowDownUpIcon, ArrowRightLeftIcon, Building2Icon, FolderOpenIcon, SearchIcon, Trash2Icon } from "lucide-react";
+import { ArrowDownUpIcon, ArrowRightLeftIcon, ClipboardPlusIcon, Building2Icon, FolderOpenIcon, SearchIcon, Trash2Icon } from "lucide-react";
 import { toast } from "sonner";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import AvariaCard from "../../../components/custom/avaria-card";
 
 interface Dashboard {
@@ -48,7 +48,7 @@ export default function AdminAvarias() {
   // =============== HOOKS   ===============
   const { setPageBreadcrumbs, notificationReceived } = useHeader();
   // o filtro de filial só existe no tenant "Geral"; numa filial a API já restringe os dados
-  const { tenant } = useAuth();
+  const { tenant, can } = useAuth();
   const filtroFilial = !tenant || tenant.geral;
   const [searchParams] = useSearchParams();
   const avariaFromUrl = searchParams.get('avaria') ?? '';
@@ -164,8 +164,13 @@ export default function AdminAvarias() {
   return (
     // altura fixa da área útil: título, filtros e indicadores ficam parados e só a lista de cards rola
     <div className="flex h-[calc(100dvh-var(--header-height)-6rem)] min-h-0 flex-col gap-6 overflow-hidden">
-      <div className='flex shrink-0 items-center'>
+      <div className='flex shrink-0 flex-wrap items-center justify-between gap-3'>
         <h1 className='text-2xl font-bold'>Gestão de Avarias</h1>
+        {can('avarias.registrar_painel') && (
+          <Button asChild>
+            <Link to="/admin/avarias/registrar"><ClipboardPlusIcon /> Registrar avaria</Link>
+          </Button>
+        )}
       </div>
 
       <div className="flex shrink-0 justify-between items-center gap-3">

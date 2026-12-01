@@ -20,11 +20,12 @@ import {
   AlertTriangleIcon,
   CheckCircle2Icon,
   CheckIcon,
+  ClipboardPenIcon,
   Clock3Icon,
   EyeIcon,
   MessageCircleIcon,
   SendIcon,
-  XIcon
+  XIcon,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
@@ -124,6 +125,16 @@ export default function VisualizarAvaria({ avaria, reload }: VisualizarAvariaPro
 
         <div className="overflow-y-auto p-4 md:p-5">
           <NotificationPanel avaria={avaria} reload={reload} />
+
+          {avaria.observacao && (
+            <div className="mb-5 flex items-start gap-2 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-800 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-300">
+              <ClipboardPenIcon className="mt-0.5 size-4 shrink-0" />
+              <div>
+                <p className="font-semibold">{avaria.registrado_por ? 'Registrada pelo painel' : 'Observação'}</p>
+                <p className="text-xs">{avaria.observacao}</p>
+              </div>
+            </div>
+          )}
 
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)]">
             <CardNotaFiscal

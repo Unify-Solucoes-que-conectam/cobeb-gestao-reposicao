@@ -7,6 +7,9 @@ export type Avaria = Base & {
   data_emissao: string
   data_aprovacao: string | null
   motivo_reprovacao: string | null
+  /** preenchidos quando a avaria foi registrada pelo painel em nome do motorista */
+  observacao?: string | null
+  registrado_por?: { id: string, nome: string } | null
   whatsapp_notification_status: 'pending' | 'sent' | 'failed' | null
   whatsapp_notification_phone: string | null
   whatsapp_notification_error: string | null
@@ -141,8 +144,11 @@ export type ItemAvaria = Base & {
     codigo: string
     descricao: string
     quantidade_avariada: number
+    /** quantidade do produto na nota, na unidade da nota (unidade_medida) */
     quantidade_total: number
     unidade_medida?: string | null
+    /** a quantidade avariada é sempre em unidades */
+    unidade_avariada?: 'UN'
     tipo_avaria: TiposAvaria
   }
   trocas?: TrocaAvaria[]

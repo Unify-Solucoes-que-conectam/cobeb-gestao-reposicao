@@ -276,9 +276,14 @@ export default function ClientRegistrarAvarias() {
    * Verifica se o produto informado está presente na nota fiscal
    */
   const produtoEncontrado = notaFiscalData?.produtos.find(produto => produto.codigo === form.getValues('produto') || produto.ean === form.getValues('produto'));
-  // Unidade de medida do produto na nota (CX, DZ, UN...), vinda do importador de Vendas e Trocas. Registros antigos não possuem.
+  // Unidade de medida do produto na nota (CX, DZ, UN...), vinda do importador de Vendas e Trocas. Registros antigos não possuem
+  // (null): nesse caso NÃO assumimos UN, pois a nota pode estar em caixas.
   // É apenas informativa: a quantidade avariada é SEMPRE informada e exibida em unidades (UN).
-  const unidadeMedida = produtoEncontrado?.unidade_medida?.trim().toUpperCase() || 'UN';
+  const unidadeNota = produtoEncontrado?.unidade_medida?.trim().toUpperCase() || null;
+  // a quantidade da nota está na unidade da nota; o que já foi avariado está em UN
+  const saldoEmUnidades = unidadeNota === 'UN' && produtoEncontrado
+    ? Math.max(0, produtoEncontrado.quantidade - (produtoEncontrado.quantidade_avariada ?? 0))
+    : null;
 
   /**
    * useDebounce para controlar campo produto
@@ -481,11 +486,11 @@ export default function ClientRegistrarAvarias() {
                               className="text-md flex items-center justify-between"
                             >
                               <span>{produtoEncontrado.descricao}</span>
-                              <span className="text-primary">{formatCurrency(parseFloat(produtoEncontrado.valor_total) / (produtoEncontrado.quantidade === 0 ? produtoEncontrado.quantidade_avariada ?? 0 : produtoEncontrado.quantidade))}</span>
+                              <span className="text-primary">{formatCurrency(parseFloat(produtoEncontrado.valor_total) / (produtoEncontrado.quantidade || 1))}{unidadeNota && unidadeNota !== 'UN' ? `/${unidadeNota}` : ''}</span>
                             </CardTitle>
                             <CardDescription className="flex justify-between">
                               <span>Código: <strong>#{produtoEncontrado.codigo}</strong></span>
-                              <span>Quantidade: <strong>{produtoEncontrado.quantidade} {unidadeMedida}</strong></span>
+                              <span>Na nota: <strong>{produtoEncontrado.quantidade} {unidadeNota ?? '(unidade não informada)'}</strong></span>
                             </CardDescription>
                           </CardHeader>
                           {
@@ -619,11 +624,16 @@ export default function ClientRegistrarAvarias() {
                             <PlusIcon />
                           </Button>
                         </div>
-                        {/* Só faz sentido quando a nota já está em UN; em CX/DZ/etc. não há como converter para unidades */}
-                        {unidadeMedida === 'UN' && (
-                          <Button type="button" className="flex-1" disabled={!tipoAvariaWatcher} onClick={() => field.onChange(produtoEncontrado?.quantidade ?? 999)}>
-                            SELECIONAR TUDO
+                        {/* Só faz sentido quando a nota está comprovadamente em UN; em CX/DZ/etc. (ou sem unidade) não há como converter para unidades */}
+                        {saldoEmUnidades !== null && saldoEmUnidades > 0 && (
+                          <Button type="button" className="flex-1" disabled={!tipoAvariaWatcher} onClick={() => field.onChange(saldoEmUnidades)}>
+                            SELECIONAR TUDO ({saldoEmUnidades} UN)
                           </Button>
+                        )}
+                        {unidadeNota !== 'UN' && produtoEncontrado && (
+                          <p className="text-xs text-amber-700">
+                            Este produto está na nota em <strong>{unidadeNota ?? 'unidade não informada'}</strong>. Conte e informe a quantidade avariada em <strong>unidades (UN)</strong>, não em {unidadeNota === 'CX' ? 'caixas' : 'embalagens'}.
+                          </p>
                         )}
                       </div>
                     </FormControl>

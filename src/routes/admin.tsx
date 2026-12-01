@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router-dom'
 
 import AdminAvarias from '@/pages/admin/avarias'
+import AdminRegistrarAvaria from '@/pages/admin/avarias/registrar'
 import AdminMapas from '@/pages/admin/gerenciar/mapas'
 import AdminMotoristas from '@/pages/admin/gerenciar/motoristas'
 import AdminUsuarios from '@/pages/admin/gerenciar/usuarios'
@@ -14,6 +15,10 @@ export const adminRoutes: RouteObject[] = [
   {
     path: 'avarias',
     element: <AdminAvarias />,
+  },
+  {
+    element: <ProtectedRoute permission='avarias.registrar_painel' />,
+    children: [{ path: 'avarias/registrar', element: <AdminRegistrarAvaria /> }],
   },
   {
     path: 'importacoes',
