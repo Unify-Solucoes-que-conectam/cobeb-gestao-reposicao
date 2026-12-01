@@ -40,7 +40,7 @@ const Obrigatorio = () => <span className="text-destructive">*</span>
 /**
  * Cadastro manual de mapa (rota), para não depender somente da importação.
  * Mesmas regras da importação: código único por filial; motorista e clientes da filial do mapa.
- * O motorista é opcional e, se informado, a designação vale somente hoje.
+ * O motorista é opcional; a rota fica em andamento no dia da entrega.
  */
 export default function NovoMapa({ filiais, onCreated }: NovoMapaProps) {
 
@@ -251,11 +251,6 @@ export default function NovoMapa({ filiais, onCreated }: NovoMapaProps) {
                 placeholder={filialId ? 'Selecione o motorista' : 'Selecione a filial primeiro'}
                 emptyMessage="Nenhum motorista ativo nesta filial."
               />
-              {motoristaId && dataEntrega && !dayjs(dataEntrega).isSame(dayjs(), 'day') && (
-                <p className="text-xs text-amber-700 dark:text-amber-400">
-                  A designação vale somente hoje: como a entrega não é hoje, a rota não ficará em andamento para o motorista. Prefira designar no dia da entrega.
-                </p>
-              )}
             </Field>
           )}
 

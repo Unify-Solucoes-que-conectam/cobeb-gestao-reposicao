@@ -5,14 +5,13 @@ import dayjs from '@/lib/dayjs'
 import { Mapa } from '@/types/consults'
 
 /**
- * Rota em andamento: designada hoje, com entrega hoje e não encerrada.
- * Toda rota é encerrada às 00h; a checagem também vale com o app offline,
- * já que a sessão (com o mapa) fica salva no aparelho.
+ * Rota em andamento: com entrega hoje e não encerrada (o status segue a data de entrega).
+ * Toda rota é encerrada às 00h do dia seguinte à entrega; a checagem também vale com o
+ * app offline, já que a sessão (com o mapa) fica salva no aparelho.
  */
 export function isMapaAtivo(mapa?: Mapa | null): mapa is Mapa {
   if (!mapa?.id || mapa.status === 'encerrado') return false
-  if (!dayjs(mapa.data_entrega).isToday()) return false
-  return !mapa.designado_em || dayjs(mapa.designado_em).isToday()
+  return dayjs(mapa.data_entrega).isToday()
 }
 
 /** Mapa atual do motorista logado; deixa de valer automaticamente à meia-noite. */

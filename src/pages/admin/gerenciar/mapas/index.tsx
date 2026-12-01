@@ -65,7 +65,7 @@ export default function AdminMapas() {
 
   // =============== COLUMNS ===============
   const columns = useMemo<ColumnDef<Mapa>[]>(() => [
-    { id: 'acoes', header: 'Ações', width: 120, renderCell: (_, mapa) => <MapaAcoes mapa={mapa} onChange={consulta.recarregar} /> },
+    { id: 'acoes', header: 'Ações', width: 160, renderCell: (_, mapa) => <MapaAcoes mapa={mapa} filiais={filiais} onChange={consulta.recarregar} /> },
     { id: 'codigo', header: 'Mapa', width: 110 },
     ...(geral ? [{ id: 'filial', header: 'Filial', width: 160, renderCell: (_: unknown, mapa: Mapa) => mapa.filial?.descricao }] : []),
     { id: 'data_entrega', header: 'Entrega', width: 110, renderCell: (value) => dayjs(value as string).format('DD/MM/YYYY') },
@@ -77,15 +77,17 @@ export default function AdminMapas() {
         : <Badge variant="outline" className="border-amber-300 text-amber-700 dark:text-amber-400">Não designado</Badge>,
     },
     {
-      // o mapa vale só no dia da designação: às 00h é encerrado (o motorista fica como histórico)
+      // o status segue a data de entrega: futura => agendado, hoje => em andamento, passou => encerrado
       id: 'status', header: 'Status', width: 150,
       renderCell: (_, mapa) => mapa.status === 'em_andamento'
         ? <Badge variant="outline" className="border-emerald-300 text-emerald-700 dark:text-emerald-400">Em andamento</Badge>
+        : mapa.status === 'agendado'
+        ? <Badge variant="outline" className="border-sky-300 text-sky-700 dark:text-sky-400">Agendado</Badge>
         : mapa.status === 'encerrado'
           ? <Badge variant="outline" className="text-muted-foreground" title={mapa.encerrado_em ? `Encerrado em ${dayjs(mapa.encerrado_em).format('DD/MM/YYYY HH:mm')}` : undefined}>Encerrado</Badge>
           : <Badge variant="outline" className="border-amber-300 text-amber-700 dark:text-amber-400">Aguardando motorista</Badge>,
     },
-  ], [geral, consulta.recarregar]);
+  ], [geral, filiais, consulta.recarregar]);
 
   return (
     <ListPage

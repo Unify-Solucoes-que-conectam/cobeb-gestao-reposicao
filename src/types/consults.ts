@@ -114,9 +114,10 @@ export type Mapa = {
   data_entrega: string
   /** quando o motorista foi designado (a rota vale só neste dia) */
   designado_em?: string | null
-  /** rotas são encerradas às 00h do dia seguinte à designação */
+  /** rotas são encerradas às 00h do dia seguinte à data de entrega */
   encerrado_em?: string | null
-  status?: 'nao_designado' | 'em_andamento' | 'encerrado'
+  /** calculado pela data de entrega: futura => agendado, hoje => em_andamento, passou => encerrado */
+  status?: 'nao_designado' | 'agendado' | 'em_andamento' | 'encerrado'
   placa: string
   filial: Filial
   motorista: Motorista | null

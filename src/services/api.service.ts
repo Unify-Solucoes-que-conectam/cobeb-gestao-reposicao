@@ -477,6 +477,17 @@ interface MapaService {
 
   /** Cadastro manual de mapa (rota), sem importação. */
   criar: (data: NovoMapa) => Promise<ApiResponse<Mapa>>
+
+  /** Edição do mapa: filial, data de entrega, placa e motorista. */
+  editar: (mapaId: string, data: EditarMapa) => Promise<ApiResponse<Mapa>>
+}
+
+export type EditarMapa = {
+  filial_id: string
+  /** YYYY-MM-DD */
+  data_entrega: string
+  placa: string
+  motorista_id: string | null
 }
 
 export type NovoMapa = {
@@ -566,6 +577,16 @@ export const mapaService: MapaService = {
   criar: async (data) => {
     try {
       const response = await axios.post<ApiResponse<Mapa>>(`/mapas`, data);
+      return response.data;
+    } catch (error) {
+      console.error(error);
+      throw error;
+    }
+  },
+
+  editar: async (mapaId, data) => {
+    try {
+      const response = await axios.put<ApiResponse<Mapa>>(`/mapas/${mapaId}`, data);
       return response.data;
     } catch (error) {
       console.error(error);

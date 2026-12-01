@@ -38,6 +38,7 @@ export type Permissao =
   | 'avarias.reenviar_whatsapp'
   | 'importacoes.importar'
   | 'mapas.cadastrar'
+  | 'mapas.editar'
   | 'mapas.designar_motorista'
   | 'mapas.alterar_clientes'
   | 'motoristas.gerenciar'
