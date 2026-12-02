@@ -363,7 +363,7 @@ export default function AvariaCard(props: AvariaCardProps) {
       })}>
 
         {can('avarias.reenviar_whatsapp') && props.data.whatsapp_notification_status === 'failed' && (
-          <div role="alert" className="w-full rounded-md border border-red-200 bg-red-50 p-3 text-red-700">
+          <div role="alert" className="w-full rounded-md border border-red-200 bg-red-50 dark:border-slate-500 dark:bg-slate-900 p-3 text-red-700">
             <div className="mb-2 flex gap-2 text-sm font-medium">
               <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
               <p>O envio pelo WhatsApp falhou na avaria #{props.data.id}. Informe um número válido para corrigir e reenviar.</p>
