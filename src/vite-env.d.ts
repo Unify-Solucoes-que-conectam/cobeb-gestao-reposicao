@@ -14,6 +14,15 @@ interface ImportMetaEnv {
   readonly VITE_REVERB_HOST: string
   readonly VITE_REVERB_PORT: string
   readonly VITE_REVERB_SCHEME: 'http' | 'https'
+
+  /** força uma temporada (id) ou "nenhuma"; vazio = segue o calendário (src/config/temporadas.ts) */
+  readonly VITE_TEMPORADA?: string
+}
+
+/** Arquivos existentes em public/temporadas/<id>/ (gerado pelo vite.config.ts) */
+declare module 'virtual:temporadas' {
+  const arquivos: Record<string, string[]>
+  export default arquivos
 }
 
 interface ImportMeta {

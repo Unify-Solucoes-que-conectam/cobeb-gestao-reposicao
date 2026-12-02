@@ -2,6 +2,7 @@ import { EllipsisVerticalIcon, LogOutIcon, MoonIcon } from 'lucide-react';
 import { Skeleton } from '../ui/skeleton';
 
 import cobeb_profile_light from '@/assets/cobeb-profile-light.png';
+import { imagemTemporada, useTemporada } from '@/lib/temporada';
 
 import {
   DropdownMenu,
@@ -31,6 +32,7 @@ export function SidebarUser() {
   const { isMobile } = useSidebar()
   const { user, signOut, loading } = useAuth()
   const { theme, setTheme } = useTheme();
+  const temporada = useTemporada();
 
   return (
     <SidebarMenu>
@@ -42,7 +44,7 @@ export function SidebarUser() {
               className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
             >
               <Avatar>
-                <AvatarImage src={cobeb_profile_light} />
+                <AvatarImage src={imagemTemporada('avatar', temporada) ?? cobeb_profile_light} />
                 <AvatarFallback>{user?.nome.charAt(0).concat(user?.nome.charAt(1) || '').toUpperCase()}</AvatarFallback>
               </Avatar>
               <div className='grid flex-1 text-left text-sm leading-tight'>

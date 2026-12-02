@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { imagemTemporada, useTemporada } from '@/lib/temporada';
 import { cn } from '@/lib/utils';
 import { CheckIcon, CloudDownloadIcon, ShieldCheckIcon, SmartphoneIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -10,6 +11,7 @@ export default function PWAInstall() {
 
   // ===================== Hooks =========================
   const navigate = useNavigate();
+  const temporada = useTemporada();
 
   // ===================== States =========================
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
@@ -65,7 +67,7 @@ export default function PWAInstall() {
 
           <div className='relative bg-primary border rounded-4xl w-32 h-32 flex items-center justify-center'>
             <img
-              src='brand-dark.png'
+              src={imagemTemporada('brand', temporada) ?? '/brand-dark.png'}
               alt='AppBrand COBEB - Gestão de Reposição'
               width={70}
               height={70}

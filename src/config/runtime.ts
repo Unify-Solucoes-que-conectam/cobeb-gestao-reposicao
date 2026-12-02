@@ -5,6 +5,8 @@ export interface RuntimeConfig {
   REVERB_HOST: string
   REVERB_PORT: number
   REVERB_SCHEME: 'http' | 'https'
+  /** força uma temporada (id) ou "nenhuma"; vazio = segue o calendário (src/config/temporadas.ts) */
+  TEMPORADA: string
 }
 
 declare global {
@@ -23,4 +25,5 @@ export const runtimeConfig: RuntimeConfig = {
   REVERB_HOST: runtime.REVERB_HOST || import.meta.env.VITE_REVERB_HOST || (typeof window !== 'undefined' ? window.location.hostname : 'localhost'),
   REVERB_PORT: Number(runtime.REVERB_PORT || import.meta.env.VITE_REVERB_PORT || (defaultScheme === 'https' ? 443 : 80)),
   REVERB_SCHEME: runtime.REVERB_SCHEME || import.meta.env.VITE_REVERB_SCHEME || defaultScheme,
+  TEMPORADA: runtime.TEMPORADA || import.meta.env.VITE_TEMPORADA || '',
 }

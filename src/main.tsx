@@ -12,6 +12,10 @@ import ThemeProvider from './providers/ThemeProvider'
 import router from './routes'
 import { startOfflineSync } from './lib/offline/outbox'
 import { startPwaUpdater } from './lib/pwa-update'
+import { iniciarTemporada } from './lib/temporada'
+
+// Ícone do app, favicon e logomarcas da temporada (Natal etc.), conforme a data
+iniciarTemporada()
 
 // Reenvia, quando a conexão voltar, o que o motorista registrou offline
 startOfflineSync()
